@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
-import Comments from '../../components/Comments.astro';
-import Webmentions from '../../components/Webmentions.astro';
 import { getCollection, render } from 'astro:content';
 import { ogImageFor } from '../../lib/og';
 import { readingTime } from '../../lib/readingTime';
@@ -58,7 +56,5 @@ const jsonLd = {
         <a href={`/series/${series.toLowerCase().replace(/\s+/g, '-')}`} class="text-sm text-[var(--color-accent)] hover:underline">Ver serie: {series} →</a>
       </div>
     )}
-    <Comments />
-    <Webmentions />
   </article>
 </BaseLayout>

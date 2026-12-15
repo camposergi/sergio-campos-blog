@@ -30,7 +30,8 @@ const jsonLd = {
 };
 ---
 <BaseLayout title={title} description={description} ogImage={ogImage} jsonLd={jsonLd}>
-  <article class="max-w-3xl mx-auto">
+  <article class="max-w-3xl mx-auto" data-pagefind-body>
+    <span data-pagefind-filter="category" hidden>{category}</span>
     <div class="mb-6">
       <a href="/blog" class="text-sm text-[var(--color-muted)] hover:text-white">← Volver al blog</a>
     </div>

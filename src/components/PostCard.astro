@@ -4,7 +4,7 @@ interface Props { post: CollectionEntry<'blog'>; }
 const { post } = Astro.props;
 const { title, description, date, category, tags } = post.data;
 const href = `/blog/${post.id.replace(/\.(md|mdx)$/, '')}`;
-const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const dateStr = date.toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' });
 const catColor: Record<string, string> = {
   'Desarrollo de juegos': 'text-emerald-300 border-emerald-500/40',
   'IA': 'text-fuchsia-300 border-fuchsia-500/40',

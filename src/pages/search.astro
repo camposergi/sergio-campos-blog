@@ -11,7 +11,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <script is:inline>
     window.addEventListener('DOMContentLoaded', () => {
       if (window.PagefindUI) {
-        new window.PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: 'Buscar noticias...' } });
+        new window.PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          showFilters: true,
+          translations: {
+            placeholder: 'Buscar noticias...',
+            clear_search: 'Limpiar',
+            load_more: 'Cargar más',
+            search_label: 'Buscar en el sitio',
+            filters_label: 'Filtros',
+            zero_results: 'Sin resultados para [SEARCH_TERM]',
+            many_results: '[COUNT] resultados para [SEARCH_TERM]',
+            one_result: '1 resultado para [SEARCH_TERM]',
+            alt_search: 'Sin resultados para [SEARCH_TERM]. Mostrando resultados para [DIFFERENT_TERM] en su lugar.',
+            search_suggestion: 'Sin resultados para [SEARCH_TERM]. Prueba una de estas búsquedas:',
+            searching: 'Buscando...'
+          }
+        });
       }
     });
   </script>

@@ -1,0 +1,19 @@
+---
+const url = Astro.url.href;
+---
+<section class="mt-8">
+  <h2 class="text-lg font-semibold mb-3">Menciones en la web</h2>
+  <div id="webmentions" class="text-sm text-[var(--color-muted)]">Cargando menciones…</div>
+  <script is:inline define:vars={{ url }}>
+    (async () => {
+      const el = document.getElementById('webmentions');
+      try {
+        const res = await fetch(`https://webmention.io/api/mentions.jf2?target=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        const items = data.children || [];
+        if (!items.length) { el.textContent = 'Sin menciones aún.'; return; }
+        el.innerHTML = items.map((m) => `<a href="${m.url}" class="block py-1 hover:text-white">${m.author?.name || 'Anónimo'} — ${m.content?.text?.slice(0,120) || m.url}</a>`).join('');
+      } catch (e) { el.textContent = 'No se pudieron cargar las menciones.'; }
+    })();
+  </script>
+</section>

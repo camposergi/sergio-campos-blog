@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
+import Comments from '../../components/Comments.astro';
+import Webmentions from '../../components/Webmentions.astro';
 import { getCollection, render } from 'astro:content';
 import { ogImageFor } from '../../lib/og';
 import { readingTime } from '../../lib/readingTime';
@@ -15,10 +17,11 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, date, category, tags } = post.data;
+const { title, description, date, category, tags, series } = post.data;
 const dateStr = date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
 const minutes = readingTime(post.body ?? '');
-const ogImage = ogImageFor(category);
+const slug = post.id.replace(/\.(md|mdx)$/, '');
+const ogImage = ogImageFor(category, slug);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -50,5 +53,12 @@ const jsonLd = {
         ))}
       </div>
     )}
+    {series && (
+      <div class="mt-4">
+        <a href={`/series/${series.toLowerCase().replace(/\s+/g, '-')}`} class="text-sm text-[var(--color-accent)] hover:underline">Ver serie: {series} →</a>
+      </div>
+    )}
+    <Comments />
+    <Webmentions />
   </article>
 </BaseLayout>

@@ -6,6 +6,7 @@ const ogImages: Record<string, string> = {
   'Homebrew de Sony': '/og/homebrew.jpg',
 };
 
-export function ogImageFor(category: string): string {
+export function ogImageFor(category: string, slug?: string): string {
+  if (slug) return `/og/posts/${slug}.png`;
   return ogImages[category] ?? '/og/game-dev.jpg';
 }

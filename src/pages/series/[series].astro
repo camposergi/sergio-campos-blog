@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import PostCard from '../../components/PostCard.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft && !!data.series);
+  const series = [...new Set(posts.map((p) => p.data.series!))];
+  return series.map((s) => ({ params: { series: s.toLowerCase().replace(/\s+/g, '-') }, props: { series: s } }));
+}
+
+const { series } = Astro.props;
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.series === series))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title={`Serie: ${series}`} description={`Posts de la serie ${series}`}>
+  <h1 class="text-2xl font-bold mb-6">Serie: {series}</h1>
+  <div class="grid gap-4">
+    {posts.map((p) => <PostCard post={p} />)}
+  </div>
+</BaseLayout>

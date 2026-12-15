@@ -39,21 +39,34 @@ function parseRss(xml) {
 }
 
 async function translate(text, target = 'es') {
+  if (!text) return text;
   const url = process.env.TRANSLATE_URL;
   const key = process.env.TRANSLATE_KEY;
-  if (!url || !text) return text;
-  try {
-    const res = await fetch(`${url.replace(/\/$/, '')}/translate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: text, source: 'auto', target, format: 'text', api_key: key }),
-    });
-    if (!res.ok) return text;
-    const data = await res.json();
-    return data.translatedText || text;
-  } catch {
-    return text;
+  if (url) {
+    try {
+      const res = await fetch(`${url.replace(/\/$/, '')}/translate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ q: text.slice(0, 500), source: 'auto', target, format: 'text', api_key: key }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.translatedText) return data.translatedText;
+      }
+    } catch {
+      // fall through
+    }
   }
+  try {
+    const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 500))}&langpair=en|${target}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.responseData?.translatedText) return data.responseData.translatedText;
+    }
+  } catch {
+    // ignore
+  }
+  return text;
 }
 
 function today() {

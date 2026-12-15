@@ -1,0 +1,21 @@
+{
+  "Desarrollo de juegos": [
+    { "name": "GameSpot", "url": "https://www.gamespot.com/feeds/news/" },
+    { "name": "Kotaku", "url": "https://kotaku.com/rss" }
+  ],
+  "IA": [
+    { "name": "Hacker News AI", "url": "https://hnrss.org/newest?q=AI" },
+    { "name": "The Verge AI", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" }
+  ],
+  "Apps móviles": [
+    { "name": "Android Police", "url": "https://www.androidpolice.com/feed/" },
+    { "name": "9to5Mac", "url": "https://9to5mac.com/feed/" }
+  ],
+  "Consolas": [
+    { "name": "IGN", "url": "https://feeds.ign.com/ign/all" },
+    { "name": "Eurogamer", "url": "https://www.eurogamer.net/feed" }
+  ],
+  "Homebrew de Sony": [
+    { "name": "Wololo", "url": "https://wololo.net/feed/" }
+  ]
+}

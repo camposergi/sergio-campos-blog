@@ -1,1 +1,82 @@
-PLACEHOLDER
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 12);
+const featured = posts[0];
+const rest = posts.slice(1);
+const categories = ['Desarrollo de juegos', 'IA', 'Apps móviles', 'Consolas', 'Homebrew de Sony'];
+---
+<BaseLayout title="Sergio Campos" description="Noticias diarias sobre desarrollo de software: juegos, IA, apps móviles, consolas y homebrew de Sony.">
+  <!-- Hero / Header llamativo -->
+  <section class="relative py-12 sm:py-20">
+    <div class="glass rounded-2xl p-6 sm:p-10 hud-border overflow-hidden relative">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[var(--color-accent)]/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[var(--color-accent-2)]/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col gap-6">
+        <div class="flex items-center gap-3 font-mono text-xs text-[var(--color-muted)] uppercase tracking-widest">
+          <span class="inline-block w-2 h-2 rounded-full bg-[var(--color-accent-3)] pulse-glow"></span>
+          <span>SYSTEM.ONLINE</span>
+          <span class="text-[var(--color-border)]">//</span>
+          <span>FEED.DAILY.DEV</span>
+          <span class="text-[var(--color-border)]">//</span>
+          <span class="text-[var(--color-accent)]">v2.0</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[0.95] tracking-tight">
+          <span class="block text-white">SOFTWARE,</span>
+          <span class="block text-white">JUEGOS Y</span>
+          <span class="block glitch neon text-[var(--color-accent)]" data-text="CONSOLAS.">CONSOLAS.</span>
+        </h1>
+
+        <p class="mt-2 text-lg sm:text-xl text-[var(--color-muted)] max-w-2xl">
+          Blog profesional y futurista de <span class="text-white font-semibold">Sergio Campos</span>. Noticias diarias sobre desarrollo de juegos, IA, apps móviles, consolas y homebrew de Sony.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-2">
+          {categories.map((c) => (
+            <span class="px-3 py-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]/60 text-sm font-mono text-[var(--color-muted)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] hover:shadow-[0_0_12px_rgba(0,240,255,0.25)] transition-all cursor-default uppercase tracking-wider">{c}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="h-px flex-1 bg-[var(--color-border)]"></span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent-2)] neon-pink">[ ÚLTIMA_NOTICIA ]</h2>
+        <span class="h-px flex-1 bg-[var(--color-border)]"></span>
+      </div>
+      <a href={`/blog/${featured.id.replace(/\.(md|mdx)$/, '')}`} class="glass rounded-xl p-6 sm:p-8 block hud-border card-glow group relative overflow-hidden" transition:name={`post-${featured.id}`}>
+        <div class="absolute top-0 right-0 w-40 h-40 bg-[var(--color-accent-2)]/10 blur-3xl pointer-events-none"></div>
+        <div class="relative">
+          <div class="flex items-center gap-3 text-xs font-mono mb-3">
+            <span class="px-2 py-0.5 rounded border border-[var(--color-accent-3)]/40 text-[var(--color-accent-3)] uppercase tracking-wider">{featured.data.category}</span>
+            <time class="text-[var(--color-muted)]" datetime={featured.data.date.toISOString()}>{featured.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-[var(--color-accent)] transition-colors leading-tight">{featured.data.title}</h3>
+          <p class="mt-3 text-[var(--color-muted)] max-w-3xl">{featured.data.description}</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-[var(--color-accent)] font-mono text-sm uppercase tracking-wider group-hover:gap-3 transition-all">Leer más <span>→</span></span>
+        </div>
+      </a>
+    </section>
+  )}
+
+  <section>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="h-px flex-1 bg-[var(--color-border)]"></span>
+      <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] neon">[ NOTICIAS_RECIENTES ]</h2>
+      <span class="h-px flex-1 bg-[var(--color-border)]"></span>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {rest.map((p) => <PostCard post={p} />)}
+    </div>
+    {posts.length === 0 && <p class="text-[var(--color-muted)] font-mono">Aún no hay noticias.</p>}
+  </section>
+</BaseLayout>

@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://sergio-campos-blog.vercel.app',
+  site: 'https://sergiocamp.com',
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

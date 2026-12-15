@@ -164,7 +164,7 @@ async function main() {
     const cleanDescription = description.replace(/\s+/g, ' ').trim();
     const body = `${cleanDescription}\n\nFuente: [${item.title}](${item.link})`;
 
-    const frontmatter = `---\ntitle: ${yamlStr(title)}\ndescription: ${yamlStr(truncate(cleanDescription, 160))}\ndate: ${today()}\ncategory: ${yamlStr(category)}\ntags: [${yamlStr(category.toLowerCase())}]\ndraft: false\n---\n\n${body}\n`;
+    const frontmatter = `---\ntitle: ${yamlStr(title)}\ndescription: ${yamlStr(truncate(cleanDescription, 160))}\ndate: ${today()}\ncategory: ${yamlStr(category)}\ntags: [${yamlStr(category.toLowerCase())}]\ntype: article\ndraft: false\n---\n\n${body}\n`;
 
     writeFileSync(filePath, frontmatter, 'utf8');
     console.log(`Created: ${slug}.md (${category}) [score ${pick.score}]`);

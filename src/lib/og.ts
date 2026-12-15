@@ -1,10 +1,11 @@
-const map: Record<string, string> = {
-  'Desarrollo de juegos': 'https://placehold.co/1200x630/05070d/39f6ff?text=Desarrollo+de+juegos',
-  'IA': 'https://placehold.co/1200x630/05070d/ff3df0?text=IA',
-  'Apps móviles': 'https://placehold.co/1200x630/05070d/38bdf8?text=Apps+m%C3%B3viles',
-  'Consolas': 'https://placehold.co/1200x630/05070d/fbbf24?text=Consolas',
-  'Homebrew de Sony': 'https://placehold.co/1200x630/05070d/39f6ff?text=Homebrew+de+Sony',
+const ogImages: Record<string, string> = {
+  'Desarrollo de juegos': '/og/game-dev.jpg',
+  'IA': '/og/ai.jpg',
+  'Apps móviles': '/og/mobile.jpg',
+  'Consolas': '/og/consoles.jpg',
+  'Homebrew de Sony': '/og/homebrew.jpg',
 };
+
 export function ogImageFor(category: string): string {
-  return map[category] ?? 'https://placehold.co/1200x630/05070d/39f6ff?text=Sergio+Campos';
+  return ogImages[category] ?? '/og/game-dev.jpg';
 }

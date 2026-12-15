@@ -33,16 +33,20 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
     <title>{fullTitle}</title>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Sergio Campos RSS" href="/rss.xml" />
+    <link rel="webmention" href="https://webmention.io/sergio-campos-blog.vercel.app/webmention" />
+    <link rel="pingback" href="https://webmention.io/sergio-campos-blog.vercel.app/xmlrpc" />
   {import.meta.env.PUBLIC_UMAMI_ID && (
     <script defer src={import.meta.env.PUBLIC_UMAMI_SRC ?? 'https://cloud.umami.is/script.js'} data-website-id={import.meta.env.PUBLIC_UMAMI_ID}></script>
   )}
   <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-[var(--color-surface)] focus:text-white focus:rounded">Saltar al contenido</a>
     <div class="grid-bg fixed inset-0 -z-10 opacity-60 pointer-events-none"></div>
     <Header />
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <main id="main-content" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <slot />
     </main>
     <Footer />
@@ -69,6 +73,13 @@ const ogImageUrl = new URL(ogImage, siteUrl).href;
         pre.style.position = 'relative';
         pre.appendChild(btn);
       });
+    </script>
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>

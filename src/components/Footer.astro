@@ -1,4 +1,10 @@
+---
+import Newsletter from './Newsletter.astro';
+---
 <footer class="border-t border-[var(--color-border)] mt-12">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+    <Newsletter />
+  </div>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--color-muted)]">
     <p>© {new Date().getFullYear()} Sergio Campos. Noticias diarias de desarrollo.</p>
     <div class="flex gap-4">

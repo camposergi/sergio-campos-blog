@@ -11,8 +11,6 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     cover: z.string().optional(),
-    type: z.enum(['article', 'guide']).default('article'),
-    series: z.string().optional(),
   }),
 });
 

@@ -4,7 +4,6 @@ description: "Pasos para instalar Godot 4, crear tu primer proyecto 2D y exporta
 date: 2026-12-15
 category: "Desarrollo de juegos"
 tags: ["godot", "guía", "principiantes"]
-type: guide
 draft: false
 ---
 

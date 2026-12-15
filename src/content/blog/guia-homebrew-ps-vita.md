@@ -4,7 +4,6 @@ description: "Cómo configurar el toolchain VitaSDK y compilar tu primer homebre
 date: 2026-12-15
 category: "Homebrew de Sony"
 tags: ["ps-vita", "homebrew", "guía", "vitasdk"]
-type: guide
 draft: false
 ---
 

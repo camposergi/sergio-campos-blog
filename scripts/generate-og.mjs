@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
@@ -6,6 +6,10 @@ import { Resvg } from '@resvg/resvg-js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
+const astroConfig = readFileSync(join(root, 'astro.config.mjs'), 'utf8');
+const siteMatch = astroConfig.match(/site:\s*['"]([^'"]+)['"]/);
+const site = (siteMatch ? siteMatch[1] : 'https://sergio-campos-blog.vercel.app').replace(/\/$/, '');
+const siteHost = new URL(site).host;
 const postsDir = join(root, 'src', 'content', 'blog');
 const outDir = join(root, 'public', 'og', 'posts');
 const fontPath = join(root, 'node_modules', '@fontsource', 'inter', 'files', 'inter-latin-400-normal.woff');
@@ -15,6 +19,8 @@ if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
 const fontData = readFileSync(fontPath);
 const font = { name: 'Inter', data: fontData, weight: 400, style: 'normal' };
 
+// Collect posts from markdown frontmatter (simple parse)
+import { readdirSync } from 'node:fs';
 const files = readdirSync(postsDir).filter((f) => f.endsWith('.md') || f.endsWith('.mdx'));
 
 function parseFrontmatter(content) {
@@ -54,12 +60,30 @@ for (const file of files) {
           fontFamily: 'Inter',
         },
         children: [
-          { type: 'div', props: { style: { fontSize: '24px', color: '#00e5ff', letterSpacing: '2px', textTransform: 'uppercase' }, children: fm.category || 'Blog' } },
-          { type: 'div', props: { style: { fontSize: '56px', fontWeight: 700, lineHeight: 1.1, maxWidth: '1080px' }, children: fm.title } },
-          { type: 'div', props: { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '24px', color: '#a0a0b0' }, children: [
-            { type: 'span', props: { children: 'Sergio Campos' } },
-            { type: 'span', props: { children: 'sergio-campos-blog.vercel.app' } },
-          ] } },
+          {
+            type: 'div',
+            props: {
+              style: { fontSize: '24px', color: '#00e5ff', letterSpacing: '2px', textTransform: 'uppercase' },
+              children: fm.category || 'Blog',
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { fontSize: '56px', fontWeight: 700, lineHeight: 1.1, maxWidth: '1080px' },
+              children: fm.title,
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '24px', color: '#a0a0b0' },
+              children: [
+                { type: 'span', props: { children: 'Sergio Campos' } },
+                { type: 'span', props: { children: siteHost } },
+              ],
+            },
+          },
         ],
       },
     },

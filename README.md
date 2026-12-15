@@ -37,7 +37,7 @@ El repositorio incluye un workflow de GitHub Actions (`.github/workflows/daily-c
 2. Por cada categoría elige la noticia más reciente y viral (se puntúan los puntos y comentarios de Hacker News).
 3. Traduce título y descripción al español (MyMemory por defecto; LibreTranslate si configuras los secretos `TRANSLATE_URL` y `TRANSLATE_KEY`).
 4. Limpia las descripciones truncadas y crea un post `.md` en `src/content/blog/`.
-5. Hace commit y push, lo que dispara el redeploy en Vercel.
+5. Hace commit y push, lo que dispara el redeploy en el alojamiento.
 
 ### Ejecutar manualmente
 
@@ -82,6 +82,20 @@ La salida va a `dist/`.
 - Directorio de salida: `dist`.
 
 ### Cloudflare Pages
-- Conecta el repositorio.
-- Comando de build: `npm run build`.
-- Directorio de salida: `dist`.
+
+1. Entra en Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Elige el repo `camposergi/sergio-campos-blog` y la rama `main`.
+3. En la configuración de build usa:
+   - Framework preset: **Astro**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Node version: el archivo `.nvmrc` fija Node 22. Si hace falta, añade la variable `NODE_VERSION=22`.
+4. Pulsa **Save and Deploy**. Cloudflare publica en `sergio-campos-blog.pages.dev`.
+
+#### Dominio propio
+
+1. En el proyecto de Pages → **Custom domains** → **Set up a custom domain**.
+2. Escribe tu dominio (ej. `tudominio.com`) y pulsa **Continue**.
+3. Cloudflare te muestra los registros DNS (normalmente un CNAME a `sergio-campos-blog.pages.dev`). Créalos en tu proveedor de dominio o en Cloudflare DNS.
+4. Espera a que el estado sea **Active**. El HTTPS se emite solo.
+5. Cambia `site` en `astro.config.mjs` por tu dominio (`https://tudominio.com`) y haz push para que sitemap, RSS y las imágenes OG usen el dominio correcto.

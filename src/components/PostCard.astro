@@ -13,7 +13,7 @@ const catColor: Record<string, string> = {
   'Homebrew de Sony': 'text-cyan-300 border-cyan-500/40',
 };
 ---
-<article class="glass rounded-xl p-5 hover:border-[var(--color-accent)] transition-colors group">
+<article class="glass rounded-xl p-5 hover:border-[var(--color-accent)] hover:-translate-y-1 transition-all duration-300 group" transition:name={`post-${post.id}`}>
   <div class="flex items-center gap-2 mb-3 text-xs">
     <span class={`px-2 py-0.5 rounded-full border ${catColor[category] ?? 'text-[var(--color-accent)] border-[var(--color-border)]'}`}>{category}</span>
     <time class="text-[var(--color-muted)]" datetime={date.toISOString()}>{dateStr}</time>

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
 import { getCollection, render } from 'astro:content';
+import { ogImageFor } from '../../lib/og';
+import { readingTime } from '../../lib/readingTime';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -11,17 +14,31 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const { title, description, date, category, tags } = post.data;
 const dateStr = date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+const minutes = readingTime(post.body ?? '');
+const ogImage = ogImageFor(category);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  author: { '@type': 'Person', name: 'Sergio Campos' },
+  image: new URL(ogImage, Astro.site ?? 'https://sergio-campos-blog.vercel.app').href,
+};
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ogImage={ogImage} jsonLd={jsonLd}>
   <article class="max-w-3xl mx-auto">
     <div class="mb-6">
       <a href="/blog" class="text-sm text-[var(--color-muted)] hover:text-white">← Volver al blog</a>
     </div>
-    <div class="text-xs text-[var(--color-muted)] mb-3">{category} · {dateStr}</div>
+    <div class="text-xs text-[var(--color-muted)] mb-3">{category} · {dateStr} · {minutes} min de lectura</div>
     <h1 class="text-3xl sm:text-4xl font-bold text-white leading-tight">{title}</h1>
+    <div class="mt-4 mb-6">
+      <TableOfContents headings={headings} />
+    </div>
     <div class="mt-6 prose prose-invert max-w-none">
       <Content />
     </div>

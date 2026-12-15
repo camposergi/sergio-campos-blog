@@ -1,0 +1,18 @@
+---
+interface Heading { depth: number; slug: string; text: string; }
+interface Props { headings: Heading[]; }
+const { headings } = Astro.props;
+const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+{filtered.length > 0 && (
+  <nav class="glass rounded-xl p-4 text-sm" aria-label="Tabla de contenidos">
+    <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">En este post</p>
+    <ul class="space-y-1.5">
+      {filtered.map((h) => (
+        <li class={h.depth === 3 ? 'ml-4' : ''}>
+          <a href={`#${h.slug}`} class="text-[var(--color-muted)] hover:text-white transition-colors">{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
